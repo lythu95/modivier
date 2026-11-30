@@ -964,16 +964,16 @@ kbd {
   border-color: var(--accent);
 }
 
-/* ========== 所见即所得模式查找条 ========== */
+/* ========== 统一查找/替换条（VSCode 风格双行） ========== */
 #search-bar {
   position: fixed;
   top: 44px;
   right: 14px;
   z-index: 950;
   display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 8px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
   border-radius: 9px;
   background: var(--menu-bg);
   border: 1px solid var(--border);
@@ -981,8 +981,19 @@ kbd {
   animation: fade-in 0.15s ease-out;
 }
 
-#search-input {
-  width: 170px;
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.search-replace-row {
+  padding-left: 22px;
+}
+
+#search-input,
+#search-replace-input {
+  width: 190px;
   padding: 4px 8px;
   font-size: 12.5px;
   font-family: inherit;
@@ -993,169 +1004,49 @@ kbd {
   outline: none;
 }
 
-#search-input:focus {
+#search-input:focus,
+#search-replace-input:focus {
   border-color: var(--accent);
 }
 
 #search-count {
   font-size: 11.5px;
   color: var(--fg-muted);
-  min-width: 34px;
+  min-width: 42px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-#search-bar button {
+#search-bar .sb-btn,
+#search-bar .sb-opt,
+#search-bar .sb-toggle-replace {
   width: 22px;
   height: 22px;
   display: grid;
   place-items: center;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--fg-muted);
 }
 
-#search-bar button:hover {
+#search-bar .sb-btn:hover,
+#search-bar .sb-opt:hover,
+#search-bar .sb-toggle-replace:hover {
   background: var(--tab-hover-bg);
   color: var(--fg);
 }
 
-/* 右上角浅色小叉（轻量对话框的关闭入口） */
-.dialog-close {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  color: var(--fg-muted);
-}
-
-.dialog-close:hover {
-  background: color-mix(in srgb, var(--fg) 8%, transparent);
-  color: var(--fg);
-}
-
-/* 关于页：居中布局 */
-.dialog-card.about-card {
-  position: relative;
-  min-width: 320px;
-  padding-top: 26px;
-  text-align: center;
-}
-
-.about-card .welcome-logo {
-  width: 68px;
-  height: 68px;
-  border-radius: 18px;
-  margin: 0 auto 14px;
-}
-
-.about-card .welcome-logo span {
-  font-size: 28px;
-  transform: translateY(-6px);
-}
-
-.about-card .welcome-logo i {
-  bottom: 14px;
-  width: 34px;
-  height: 6px;
-}
-
-.about-name {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.015em;
-}
-
-.about-tagline {
-  margin-top: 4px;
-  font-size: 12.5px;
-  color: var(--fg-muted);
-}
-
-.about-version {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: var(--fg-muted);
-}
-
-.about-link {
-  display: inline-block;
-  margin-top: 3px;
-  font-size: 12px;
+/* 开关激活态（Aa 区分大小写开启） */
+#search-bar .sb-opt.on {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: var(--accent);
-  text-decoration: none;
+  font-weight: 600;
 }
 
-.about-link:hover {
-  text-decoration: underline;
-}
-
-.btn.danger {
-  background: var(--danger);
-  border-color: var(--danger);
-  color: #fff;
-}
-
-.btn.danger:hover {
-  filter: brightness(1.08);
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-/* 列表选择对话框（字体选择等） */
-.dialog-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 6px -6px 0;
-  max-height: 300px;
-  overflow-y: auto;
-  min-width: 300px;
-}
-
-.choice-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  cursor: default;
-}
-
-.choice-row:hover,
-.choice-row.kb-active {
-  background: var(--menu-hover);
-}
-
-.choice-check {
-  width: 14px;
-  flex: none;
-  color: var(--accent);
-  font-size: 12px;
-}
-
-.choice-label {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
-}
-
-.choice-sample {
-  color: var(--fg-muted);
-  font-size: 12px;
+.sb-toggle-pad {
+  width: 16px;
   flex: none;
 }
-
 /* ========== 滚动条 ========== */
 ::-webkit-scrollbar {
   width: 10px;

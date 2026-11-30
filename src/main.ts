@@ -30,7 +30,7 @@ import {
 import { savePosition } from './positions'
 import { joinPath } from './images'
 import { openLocal } from './lib/tauri'
-import { toggleSearchBar } from './ui/searchbar'
+import { openSearchBar } from './ui/searchbar'
 import { setupTabsBar } from './ui/tabs'
 import { setupTitlebar } from './ui/titlebar'
 import { setupStatusbar } from './ui/statusbar'
@@ -272,12 +272,13 @@ function setupShortcuts(): void {
         const tab = activeTab()
         if (tab) toggleMode(tab)
       } else if (key === 'f') {
-        // Ctrl+F：所见即所得模式用查找条；源码模式放行给 CodeMirror 自带搜索
-        const tab = activeTab()
-        if (tab && tab.mode === 'ir') {
-          e.preventDefault()
-          toggleSearchBar()
-        }
+        // Ctrl+F 查找（统一查找条，自动预填选区）
+        e.preventDefault()
+        openSearchBar(false)
+      } else if (key === 'h') {
+        // Ctrl+H 替换（统一查找条替换行展开）
+        e.preventDefault()
+        openSearchBar(true)
       } else if (key === 'w') {
         e.preventDefault()
         void closeActiveTab()
