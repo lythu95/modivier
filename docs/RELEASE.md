@@ -119,6 +119,13 @@ Windows=nsis、macOS=dmg（universal 双架构）、Linux=deb+rpm。
 - **根因**：echarts 内部存在字符串求值路径，被 Tauri 默认 CSP（`script-src 'self' 'wasm-unsafe-eval'`）拦截。KaTeX/mermaid 不触发该路径，所以只有 echarts 报错。
 - **解决**：tauri.conf.json 的 CSP `script-src` 追加 `'unsafe-eval'`。应用对 Markdown 渲染开了 sanitize、内容以本地文件为主，风险可控（VSCode 的 webview 亦如此）。
 
+### 11. macOS build job 被 cancelled：runner 容量排队（v0.3.2 首轮遇到）
+
+- **现象**：Linux / Windows job 全绿，macOS job 跑了 15 分钟后被 `cancelled`，且 **steps 列表为空**（一个步骤都没启动）；release job 因 build 未全成功而 skipped。
+- **根因**：GitHub 注解写明 `Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times`——`macos-15` runner 容量不足，排队超时被系统取消，与代码无关。
+- **排查**：`GET /actions/runs/{id}/jobs` 看 job 的 `steps` 为空数组即"没分到 runner"，区别于步骤中途失败。
+- **解决**：`gh run rerun <run-id> --failed` 只重跑失败的 macOS job（Linux / Windows 复用已成功的产物），成功后 release job 照常执行。
+
 ## 失败排查手册
 
 **定位**：GitHub → Actions → 看红掉的 job/step。三平台 build 失败多为代码/依赖问题；release 任务失败多为双平台 API 问题。日志需登录网页查看（API 拉日志要 admin token，匿名 403）。
