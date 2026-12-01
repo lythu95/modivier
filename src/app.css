@@ -946,6 +946,133 @@ kbd {
   margin-top: 20px;
 }
 
+/* 右上角浅色小叉（轻量对话框的关闭入口） */
+.dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--fg-muted);
+}
+
+.dialog-close:hover {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg);
+}
+
+/* 关于页：居中布局 */
+.dialog-card.about-card {
+  position: relative;
+  min-width: 320px;
+  padding-top: 26px;
+  text-align: center;
+}
+
+.about-card .welcome-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  margin: 0 auto 14px;
+}
+
+.about-card .welcome-logo span {
+  font-size: 28px;
+  transform: translateY(-6px);
+}
+
+.about-card .welcome-logo i {
+  bottom: 14px;
+  width: 34px;
+  height: 6px;
+}
+
+.about-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+.about-tagline {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--fg-muted);
+}
+
+.about-version {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--fg-muted);
+}
+
+.about-link {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.about-link:hover {
+  text-decoration: underline;
+}
+
+/* 列表选择对话框（字体选择等） */
+.dialog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px -6px 0;
+  max-height: 300px;
+  overflow-y: auto;
+  min-width: 300px;
+}
+
+.choice-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: default;
+}
+
+.choice-row:hover,
+.choice-row.kb-active {
+  background: var(--menu-hover);
+}
+
+.choice-check {
+  width: 14px;
+  flex: none;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.choice-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.choice-sample {
+  color: var(--fg-muted);
+  font-size: 12px;
+  flex: none;
+}
+
+.btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
 /* ========== 代码块 hover 复制按钮（悬浮层，不进编辑器 DOM） ========== */
 #code-copy-btn {
   position: fixed;
